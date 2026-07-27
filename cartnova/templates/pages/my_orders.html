@@ -1,0 +1,101 @@
+{% extends 'layouts/main.html' %}
+
+{% block title %}
+My Orders
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5">
+
+    <h2 class="mb-4">My Orders</h2>
+
+    {% if orders %}
+
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Order No</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in orders %}
+
+        <tr>
+
+            <td>{{ item.order_number }}</td>
+
+            <td>₹{{ item.total_amount }}</td>
+
+            <td>{{ item.payment_method }}</td>
+
+            <td>
+
+                {% if item.order_status == "Pending" %}
+
+                <span class="badge bg-warning">
+                    Pending
+                </span>
+
+                {% elif item.order_status == "Cancelled" %}
+
+                <span class="badge bg-danger">
+                    Cancelled
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-success">
+                    Delivered
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a href="{% url 'order_details' item.id %}" class="btn btn-primary btn-sm">
+
+                    View Details
+
+                </a> 
+
+                {% if item.order_status == "Pending" %}
+
+                <a href="{% url 'cancel_order' item.id %}" class="btn btn-danger btn-sm">
+
+                Cancel Order
+
+                </a>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <h4>No Orders Found</h4>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

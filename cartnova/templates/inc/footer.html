@@ -1,0 +1,82 @@
+<footer class="text-white pt-5 pb-3" style="background-color:#0f172a;">
+    <div class="container">
+        <div class="row">
+
+            <!-- About -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <h4 class="fw-bold mb-3">
+                    <i class="fa fa-shopping-cart text-warning"></i> CartNova
+                </h4>
+                <p class="text-light">
+                    CartNova is a modern e-commerce platform offering quality products across multiple categories with a secure, fast, and seamless shopping experience.
+                </p>
+
+                <div class="mt-3">
+                    <a href="https://www.facebook.com/" class="text-white me-3"><i class="fa fa-facebook fa-lg"></i></a>
+                    <a href="https://x.com/" class="text-white me-3"><i class="fa fa-twitter fa-lg"></i></a>
+                    <a href="https://www.instagram.com/?hl=en" class="text-white me-3"><i class="fa fa-instagram fa-lg"></i></a>
+                    <a href="https://www.linkedin.com/in/lakshya-tamilselvan-31b53b312/" class="text-white me-3"><i class="fa fa-linkedin fa-lg"></i></a>
+                    <a href="https://github.com/lakshyacse63" class="text-white"><i class="fa fa-github fa-lg"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5 class="fw-bold mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home' %}" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="{% url 'collections' %}" class="text-light text-decoration-none">Collections</a></li>
+                    <li><a href="{% url 'wishlist' %}" class="text-light text-decoration-none">Wishlist</a></li>
+                    <li><a href="{% url 'cart' %}" class="text-light text-decoration-none">Cart</a></li>
+                    <li><a href="{% url 'login2' %}" class="text-light text-decoration-none">Login</a></li>
+                </ul>
+            </div>
+
+            <!-- Categories -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h5 class="fw-bold mb-3">Categories</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'collectionsview' 'Mobiles' %}" class="text-light text-decoration-none">Mobiles</a></li>
+                    <li><a href="{% url 'collectionsview' 'Laptops' %}" class="text-light text-decoration-none">Laptops</a></li>
+                    <li><a href="{% url 'collectionsview' 'Electronics' %}" class="text-light text-decoration-none">Electronics</a></li>
+                    <li><a href="{% url 'collectionsview' 'Fashion' %}" class="text-light text-decoration-none">Fashion</a></li>
+                    <li><a href="{% url 'collectionsview' 'Home Appliances' %}" class="text-light text-decoration-none">Home Appliances</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h5 class="fw-bold mb-3">Contact Us</h5>
+
+                <p>
+                    <i class="fa fa-map-marker text-warning"></i>
+                    Chennai, Tamil Nadu
+                </p>
+
+                <p>
+                    <i class="fa fa-envelope text-warning"></i>
+                    support@cartnova.com
+                </p>
+
+                <p>
+                    <i class="fa fa-phone text-warning"></i>
+                    +91 98765 43210
+                </p>
+
+                <p>
+                    <i class="fa fa-clock-o text-warning"></i>
+                    Mon - Sat : 9:00 AM - 8:00 PM
+                </p>
+            </div>
+
+        </div>
+
+        <hr class="bg-light">
+
+        <div class="text-center">
+            <p class="mb-0">
+                © 2026 <strong>CartNova</strong>. All Rights Reserved.
+            </p>
+        </div>
+    </div>
+</footer>

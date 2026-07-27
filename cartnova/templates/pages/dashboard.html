@@ -1,0 +1,107 @@
+{% extends 'layouts/main.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5">
+
+<h2 class="mb-4">
+
+Admin Dashboard
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>Total Products</h5>
+
+<h2>{{ total_products }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>Total Categories</h5>
+
+<h2>{{ total_categories }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>Total Orders</h5>
+
+<h2>{{ total_orders }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<h5>Total Users</h5>
+
+<h2>{{ total_users }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card mt-4 shadow">
+
+<div class="card-body text-center">
+
+<h3>
+
+Revenue
+
+</h3>
+
+<h1 class="text-success">
+
+₹{{ revenue.total_amount__sum|default:0 }}
+
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'layouts/main.html' %}
+
+{% block title %}
+Order Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5">
+
+    <h2 class="mb-4">Order Details</h2>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h5>Order Number : {{ order.order_number }}</h5>
+
+            <p>
+                Status :
+                <span class="badge bg-warning">
+                    {{ order.order_status }}
+                </span>
+            </p>
+
+            <p>
+                Payment :
+                {{ order.payment_method }}
+            </p>
+
+            <p>
+                Total :
+                ₹{{ order.total_amount }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in order_items %}
+
+        <tr>
+
+            <td width="120">
+                <img src="{{ item.product.product_image.url }}" width="80">
+            </td>
+
+            <td>{{ item.product.product_name }}</td>
+
+            <td>₹{{ item.product_price }}</td>
+
+            <td>{{ item.quantity }}</td>
+
+            <td>₹{{ item.subtotal }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

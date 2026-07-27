@@ -1,0 +1,119 @@
+{% extends 'layouts/main.html' %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4>My Profile</h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label>First Name</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="first_name"
+                                   value="{{ request.user.first_name }}">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Last Name</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="last_name"
+                                   value="{{ request.user.last_name }}">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Email</label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   name="email"
+                                   value="{{ request.user.email }}">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Username</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="{{ request.user.username }}"
+                                   readonly>
+
+                        </div>
+
+                        <button class="btn btn-success w-100">
+
+                            Update Profile
+
+                        </button>
+
+                       <hr>
+
+                       <div class="row mt-4">
+
+                        <div class="col-6 mb-3">
+                            <a href="{% url 'address' %}" class="text-decoration-none">
+                                <div class="card shadow-sm border-0 profile-card">
+                                    <div class="card-body text-center">
+                                        <i class="fa fa-map-marker fa-2x text-success mb-2"></i>
+                                        <h6>Addresses</h6>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-6 mb-3">
+                            <a href="{% url 'change_password' %}" class="text-decoration-none">
+                                <div class="card shadow-sm border-0 profile-card">
+                                    <div class="card-body text-center">
+                                        <i class="fa fa-lock fa-2x text-danger mb-2"></i>
+                                        <h6>Change Password</h6>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

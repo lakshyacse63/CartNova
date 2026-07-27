@@ -1,0 +1,64 @@
+{% extends 'layouts/main.html' %}
+
+{% block title %}
+Address
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5">
+
+    <h3 class="mb-4">My Addresses</h3>
+
+    <a href="{% url 'add_address' %}" class="btn btn-primary mb-4">
+        Add New Address
+    </a>
+
+    <div class="row">
+
+        {% for item in addresses %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>{{ item.full_name }}</h5>
+
+                    <p>
+
+                        {{ item.house_number }},
+                        {{ item.street }},
+                        {{ item.area }},
+                        {{ item.city }},
+                        {{ item.state }} -
+                        {{ item.pincode }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Phone :</strong>
+
+                        {{ item.phone_number }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h5>No Address Found</h5>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

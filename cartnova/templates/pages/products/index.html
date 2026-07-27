@@ -1,0 +1,66 @@
+{% extends 'layouts/main.html' %}
+
+{% block title %}
+{{ category_name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5">
+
+    <h2 class="mb-4">{{ category_name }}</h2>
+
+    <div class="row">
+
+        {% for item in products %}
+
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+
+            <div class="card product-card">
+
+                <div class="product-image">
+
+                    <img src="{{ item.product_image.url }}"
+                         class="product-img"
+                         alt="{{ item.product_name }}">
+
+                </div>
+
+                <div class="card-body">
+
+                    <h5 class="product-title">
+
+                        {{ item.product_name }}
+
+                    </h5>
+
+                    <p class="product-price">
+
+                        ₹{{ item.selling_price }}
+
+                    </p>
+
+                    <a href="{% url 'product_details' item.id %}"
+                       class="btn btn-warning w-100">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h4>No Products Available</h4>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('',views.home, name='home'),
+    path('collections/', views.collections, name="collections"),
+    path("search/",views.search,name="search"),
+    path('collections/<str:name>/', views.collectionsview, name='collectionsview'),
+    path('product/<int:id>/', views.product_details, name='product_details'),
+    path('add-to-cart/<int:id>/', views.add_to_cart, name='add_to_cart'),
+    path('cart/', views.cart, name='cart'),
+    path('increase/<int:id>/', views.increase_qty, name='increase_qty'),
+    path('decrease/<int:id>/', views.decrease_qty, name='decrease_qty'),
+    path('remove-cart/<int:id>/', views.remove_cart, name='remove_cart'),
+    path('add-to-wishlist/<int:id>/', views.add_to_wishlist, name='add_to_wishlist'),
+    path('wishlist/', views.wishlist, name='wishlist'), 
+    path('remove-wishlist/<int:id>/',views.remove_wishlist,name='remove_wishlist'),
+    path('profile/', views.profile, name='profile'),
+    path('change-password/', views.change_password, name='change_password'),
+    path('address/', views.address, name='address'),
+    path('add-address/', views.add_address, name='add_address'),
+    path('checkout/', views.checkout, name='checkout'),
+    path('place-order/', views.place_order, name='place_order'),
+    path('my-orders/', views.my_orders, name='my_orders'),
+    path('order-details/<int:id>/', views.order_details, name='order_details'),
+    path('cancel-order/<int:id>/',views.cancel_order,name='cancel_order'),
+    path('add-review/<int:id>/', views.add_review, name='add_review'),
+    path('register/',views.register,name = "register2"),
+    path('login/',views.login_page,name='login2'),
+    path('logout/', views.logout_page, name='logout'),
+    path("dashboard/",views.dashboard,name="dashboard"),
+    # path("order-success/<int:id>/",views.order_success,name="order_success"),
+    path('order-success/<int:id>/', views.order_success, name='order_success'),
+]
