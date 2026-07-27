@@ -26,7 +26,11 @@ SECRET_KEY = 'django-insecure-(r51^=#*ajx6*%jqv4j_%w-%4c9w6if4sj%yu&o_ibi^znb32v
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [*]
+ALLOWED_HOSTS = [
+    "cartnova-xvwy.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 # Application definition
